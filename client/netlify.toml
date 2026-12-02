@@ -1,0 +1,9 @@
+# Netlify configuration: build settings and single-page-app fallback routing.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

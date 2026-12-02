@@ -1,0 +1,5 @@
+{
+  "watch": ["../server.js", "../server", "../config"],
+  "ext": "js,json",
+  "ignore": ["../server/tests", "../server/seed"]
+}

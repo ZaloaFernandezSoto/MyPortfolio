@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A travel website layout with a hero banner and cards">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B4BDB"/><stop offset="1" stop-color="#8d82ff"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="#EEF0F8"/>
+  <rect x="100" y="60" width="1000" height="680" rx="26" fill="#fff"/>
+  <path d="M100 86a26 26 0 0 1 26-26h948a26 26 0 0 1 26 26v34H100z" fill="#0F1B3D"/>
+  <circle cx="140" cy="90" r="9" fill="#FF6B5A"/><circle cx="170" cy="90" r="9" fill="#FFD166"/><circle cx="200" cy="90" r="9" fill="#2FAE7B"/>
+  <rect x="260" y="78" width="560" height="24" rx="12" fill="#26356b"/>
+  <rect x="100" y="120" width="1000" height="270" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".95"><path d="M300 390V300h40v-40l30-30 30 30v40h40v90z"/><path d="M360 390V330h20v60zM500 390V320l40-40 40 40v70z" fill="#E9E7FB"/></g>
+  <path d="M100 390c150-70 300-70 450 0s300 70 550 0V390z" fill="#2FAE7B" opacity=".0"/>
+  <text x="140" y="230" font-family="Georgia, serif" font-size="52" fill="#fff">Welcome to the magic</text>
+  <rect x="140" y="260" width="200" height="54" rx="27" fill="#FF6B5A"/><text x="240" y="295" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B3D" text-anchor="middle">Get tickets</text>
+  <g>
+    <rect x="140" y="430" width="290" height="270" rx="20" fill="#F6F7FB"/><rect x="160" y="450" width="250" height="120" rx="14" fill="#FFD166"/><rect x="160" y="590" width="190" height="20" rx="10" fill="#0F1B3D"/><rect x="160" y="628" width="230" height="14" rx="7" fill="#d5d9e8"/><rect x="160" y="654" width="170" height="14" rx="7" fill="#d5d9e8"/>
+    <rect x="455" y="430" width="290" height="270" rx="20" fill="#F6F7FB"/><rect x="475" y="450" width="250" height="120" rx="14" fill="#8d82ff"/><rect x="475" y="590" width="190" height="20" rx="10" fill="#0F1B3D"/><rect x="475" y="628" width="230" height="14" rx="7" fill="#d5d9e8"/><rect x="475" y="654" width="170" height="14" rx="7" fill="#d5d9e8"/>
+    <rect x="770" y="430" width="290" height="270" rx="20" fill="#F6F7FB"/><rect x="790" y="450" width="250" height="120" rx="14" fill="#FF9B8F"/><rect x="790" y="590" width="190" height="20" rx="10" fill="#0F1B3D"/><rect x="790" y="628" width="230" height="14" rx="7" fill="#d5d9e8"/><rect x="790" y="654" width="170" height="14" rx="7" fill="#d5d9e8"/>
+  </g>
+</svg>

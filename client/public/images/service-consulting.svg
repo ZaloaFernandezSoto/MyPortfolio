@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Connected business systems">
+  <rect width="800" height="520" fill="#E9E7FB"/>
+  <g stroke="#5B4BDB" stroke-width="5" fill="none" stroke-linecap="round"><path d="M400 260L190 130M400 260L610 130M400 260L190 390M400 260L610 390"/></g>
+  <circle cx="400" cy="260" r="72" fill="#0F1B3D"/><text x="400" y="272" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">ERP</text>
+  <g font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0F1B3D" text-anchor="middle">
+    <rect x="120" y="92" width="140" height="76" rx="18" fill="#fff"/><text x="190" y="138">Finance</text>
+    <rect x="540" y="92" width="140" height="76" rx="18" fill="#fff"/><text x="610" y="138">Sales</text>
+    <rect x="120" y="352" width="140" height="76" rx="18" fill="#fff"/><text x="190" y="398">Purchasing</text>
+    <rect x="540" y="352" width="140" height="76" rx="18" fill="#fff"/><text x="610" y="398">Inventory</text>
+  </g>
+  <circle cx="400" cy="260" r="100" fill="none" stroke="#FF6B5A" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+</svg>

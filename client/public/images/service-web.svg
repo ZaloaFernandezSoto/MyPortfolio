@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Browser window with code">
+  <rect width="800" height="520" fill="#C9F0DD"/>
+  <rect x="100" y="70" width="600" height="380" rx="24" fill="#0F1B3D"/>
+  <path d="M100 94a24 24 0 0 1 24-24h552a24 24 0 0 1 24 24v26H100z" fill="#26356b"/>
+  <circle cx="136" cy="95" r="8" fill="#FF6B5A"/><circle cx="162" cy="95" r="8" fill="#FFD166"/><circle cx="188" cy="95" r="8" fill="#2FAE7B"/>
+  <g font-family="Courier New, monospace" font-size="26">
+    <text x="140" y="180" fill="#FF9B8F">&lt;main&gt;</text>
+    <text x="180" y="225" fill="#8d82ff">&lt;Portfolio</text>
+    <text x="220" y="270" fill="#c9c4ff">pages="6"</text>
+    <text x="220" y="315" fill="#c9c4ff">responsive</text>
+    <text x="180" y="360" fill="#8d82ff">/&gt;</text>
+    <text x="140" y="405" fill="#FF9B8F">&lt;/main&gt;</text>
+  </g>
+  <rect x="520" y="150" width="140" height="190" rx="14" fill="#1d2d63"/><rect x="536" y="168" width="108" height="56" rx="8" fill="#5B4BDB"/><rect x="536" y="240" width="80" height="12" rx="6" fill="#8d82ff"/><rect x="536" y="264" width="108" height="12" rx="6" fill="#4a58a3"/><rect x="536" y="288" width="60" height="12" rx="6" fill="#4a58a3"/>
+</svg>
