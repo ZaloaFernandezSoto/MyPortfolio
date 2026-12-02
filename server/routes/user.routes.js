@@ -1,0 +1,29 @@
+// Routes for /api/users.
+//   POST   /api/users          public    (sign up)
+//   GET    /api/users          protected (any signed-in user)
+//   GET    /api/users/:id      protected (any signed-in user)
+//   PUT    /api/users/:id      protected + the user can only update their own account
+//   DELETE /api/users/:id      protected + the user can only delete their own account
+//   DELETE /api/users          protected (any signed-in user)
+import express from "express";
+import userCtrl from "../controllers/user.controller.js";
+import authCtrl from "../controllers/auth.controller.js";
+
+const router = express.Router();
+
+router
+  .route("/api/users")
+  .get(authCtrl.requireSignin, userCtrl.list)
+  .post(userCtrl.create)
+  .delete(authCtrl.requireSignin, userCtrl.removeAll);
+
+router
+  .route("/api/users/:userId")
+  .get(authCtrl.requireSignin, userCtrl.read)
+  .put(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.update)
+  .delete(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.remove);
+
+// Loads the user (into req.profile) whenever ":userId" appears in a route.
+router.param("userId", userCtrl.userByID);
+
+export default router;
