@@ -1,4 +1,5 @@
 // Education page: academic timeline plus relevant practical experience.
+import Crud from "../components/Crud.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import { education, experience } from "../data/profile.js";
 
@@ -49,6 +50,7 @@ export default function Education() {
           </ul>
         </div>
       </section>
+      <Crud resource="qualifications" heading="Qualifications from the database" fields={["title", "firstname", "lastname", "email", "completion", "description"]} />
     </>
   );
 }

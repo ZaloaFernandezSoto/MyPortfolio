@@ -146,3 +146,9 @@ Send the token as `Authorization: Bearer <token>` (the cookie is also accepted).
 | root     | `npm run seed`     | Creates the collections and inserts sample data             |
 | root     | `npm run test:api` | Tests every endpoint against the running server             |
 | client   | `npm run dev`      | Runs Vite and the Express server at the same time           |
+
+## Assignment 3: roles and frontend
+
+- Run `npm install` here and in `client/`, create `.env`, run `npm run seed`, then `npm run dev` inside `client/`.
+- Admin: the seed user (password = `SEED_USER_PASSWORD`). Admins can create, edit and delete.
+- New accounts get the `user` role (read only).

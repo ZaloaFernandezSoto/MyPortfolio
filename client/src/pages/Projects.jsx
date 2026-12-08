@@ -1,4 +1,5 @@
 // Projects page: three highlighted projects with images, role, outcome and links.
+import Crud from "../components/Crud.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import { projects } from "../data/profile.js";
@@ -17,6 +18,7 @@ export default function Projects() {
           ))}
         </div>
       </section>
+      <Crud resource="projects" heading="Projects from the database" fields={["title", "firstname", "lastname", "email", "completion", "description"]} />
     </>
   );
 }

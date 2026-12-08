@@ -35,7 +35,7 @@ const signin = async (req, res) => {
     return res.json({
       message: "Signed in successfully.",
       token,
-      user: { _id: user._id, name: user.name, email: user.email },
+      user: { _id: user._id, name: user.name, email: user.email, role: user.role },
     });
   } catch (err) {
     return res.status(500).json({ error: "Could not sign in" });
@@ -61,12 +61,20 @@ const requireSignin = expressjwt({
 });
 
 // Middleware: the authenticated user must be the owner of the profile being changed.
-const hasAuthorization = (req, res, next) => {
-  const authorized = req.profile && req.auth && String(req.profile._id) === String(req.auth._id);
+const hasAuthorization = async (req, res, next) => {
+  const requester = await User.findById(req.auth?._id);
+  const authorized = requester?.role === "admin" || req.profile && req.auth && String(req.profile._id) === String(req.auth._id);
   if (!authorized) {
     return res.status(403).json({ error: "User is not authorized" });
   }
   return next();
 };
 
-export default { signin, signout, requireSignin, hasAuthorization };
+// Middleware: only administrators may continue. The role is read from the database.
+const isAdmin = async (req, res, next) => {
+  const requester = await User.findById(req.auth?._id);
+  if (requester?.role !== "admin") return res.status(403).json({ error: "Admin role required" });
+  return next();
+};
+
+export default { isAdmin, signin, signout, requireSignin, hasAuthorization };

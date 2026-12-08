@@ -3,6 +3,7 @@
 // the Home page, which shows a confirmation message.
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { api } from "../api.js";
 import PageHeader from "../components/PageHeader.jsx";
 import { profile } from "../data/profile.js";
 
@@ -38,13 +39,24 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (event) => {
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const errors = validate(formValues);
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
-    // Capture the information and redirect to the Home page with a confirmation.
+    // Save the message in the database before leaving the page.
+    try {
+      const { firstName: firstname, lastName: lastname, email, contactNumber, message } = formValues;
+      await api("/api/contacts", "POST", { firstname, lastname, email, contactNumber, message });
+    } catch (err) {
+      setSubmitError(err.message);
+      return;
+    }
+
+    // Redirect to the Home page with a confirmation.
     navigate("/", {
       state: {
         contactSubmission: {
@@ -104,6 +116,7 @@ export default function Contact() {
             {renderField({ id: "contactNumber", label: "Contact number", type: "tel", autoComplete: "tel" })}
             {renderField({ id: "email", label: "Email address", type: "email", autoComplete: "email" })}
             {renderField({ id: "message", label: "Message", multiline: true })}
+            {submitError && <p className="field-error" role="alert">{submitError}</p>}
             <button type="submit" className="button button-primary">Send message</button>
           </form>
 

@@ -1,3 +1,4 @@
+import { user as seedUser } from "../seed/seedData.js";
 // ---------------------------------------------------------------------------
 // api-test.js
 // Runs every REST endpoint of the assignment against the RUNNING server and
@@ -59,7 +60,11 @@ try {
   await call("Sign up with a duplicate email is rejected", "POST", "/api/users", { body: { name: "API Tester", email, password: "secret123" }, expected: 400, auth: false });
   await call("Sign in with a wrong password is rejected", "POST", "/auth/signin", { body: { email, password: "wrong-password" }, expected: 401, auth: false });
   const signin = await call("Sign in", "POST", "/auth/signin", { body: { email, password: "secret123" }, expected: 200, auth: false });
-  token = signin.token || "";
+  const userToken = signin.token || "";
+  const admin = await call("Admin sign in", "POST", "/auth/signin", { body: { email: seedUser.email, password: config.seedUserPassword }, expected: 200, auth: false });
+  token = userToken;
+  await call("A normal user cannot create projects", "POST", "/api/projects", { body: samples.projects.body, expected: 403 });
+  token = admin.token || "";
   await call("Protected route without a token is rejected", "GET", "/api/contacts", { expected: 401, auth: false });
   await call("Protected route with a token", "GET", "/api/contacts", { expected: 200 });
 
@@ -78,6 +83,7 @@ try {
 
   // ----- Users -----
   const userId = signup.user?._id;
+  token = userToken;
   await call("Get all users", "GET", "/api/users", { expected: 200 });
   await call("Get user by id", "GET", `/api/users/${userId}`, { expected: 200 });
   await call("Update user by id (own account)", "PUT", `/api/users/${userId}`, { body: { name: "API Tester (updated)" }, expected: 200 });
@@ -85,6 +91,7 @@ try {
   await call("Update another user's account is forbidden", "PUT", `/api/users/${otherUser.user?._id}`, { body: { name: "Hacked" }, expected: 403 });
   await call("Delete another user's account is forbidden", "DELETE", `/api/users/${otherUser.user?._id}`, { expected: 403 });
   await call("Delete user by id (own account)", "DELETE", `/api/users/${userId}`, { expected: 200 });
+  token = admin.token;
   await call("Delete all users", "DELETE", "/api/users", { expected: 200 });
 
   // ----- Sign out -----

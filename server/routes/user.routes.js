@@ -4,7 +4,7 @@
 //   GET    /api/users/:id      protected (any signed-in user)
 //   PUT    /api/users/:id      protected + the user can only update their own account
 //   DELETE /api/users/:id      protected + the user can only delete their own account
-//   DELETE /api/users          protected (any signed-in user)
+//   DELETE /api/users          protected (admin only)
 import express from "express";
 import userCtrl from "../controllers/user.controller.js";
 import authCtrl from "../controllers/auth.controller.js";
@@ -15,7 +15,7 @@ router
   .route("/api/users")
   .get(authCtrl.requireSignin, userCtrl.list)
   .post(userCtrl.create)
-  .delete(authCtrl.requireSignin, userCtrl.removeAll);
+  .delete(authCtrl.requireSignin, authCtrl.isAdmin, userCtrl.removeAll);
 
 router
   .route("/api/users/:userId")

@@ -19,6 +19,8 @@ const UserSchema = new mongoose.Schema({
   },
   hashed_password: { type: String, required: "Password is required" },
   salt: String,
+  // "admin" can change content; "user" can only read it.
+  role: { type: String, enum: ["user", "admin"], default: "user" },
   created: { type: Date, default: Date.now },
   updated: Date,
 });

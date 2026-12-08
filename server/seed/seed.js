@@ -26,7 +26,7 @@ export const seedCollections = async () => {
   await Project.insertMany(projects);
   await Qualification.insertMany(qualifications);
   // save() is used (not insertMany) so the password is hashed by the User model.
-  await new User({ ...user, password: config.seedUserPassword }).save();
+  await new User({ ...user, role: "admin", password: config.seedUserPassword }).save();
 
   return {
     contacts: await Contact.countDocuments(),

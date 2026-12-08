@@ -9,7 +9,7 @@ import errorHandler from "../helpers/dbErrorHandler.js";
 // POST /api/users -> add a new user (sign up)
 const create = async (req, res) => {
   try {
-    const user = await new User(req.body).save();
+    const user = await new User({ name: req.body.name, email: req.body.email, password: req.body.password }).save();
     return res.status(201).json({ message: "Successfully signed up!", user });
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) });

@@ -11,13 +11,13 @@ router
   .route("/api/contacts")
   .get(authCtrl.requireSignin, contactCtrl.list)
   .post(contactCtrl.create)
-  .delete(authCtrl.requireSignin, contactCtrl.removeAll);
+  .delete(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.removeAll);
 
 router
   .route("/api/contacts/:contactId")
   .get(authCtrl.requireSignin, contactCtrl.read)
-  .put(authCtrl.requireSignin, contactCtrl.update)
-  .delete(authCtrl.requireSignin, contactCtrl.remove);
+  .put(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.update)
+  .delete(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.remove);
 
 // Loads the contact whenever ":contactId" appears in a route.
 router.param("contactId", contactCtrl.contactByID);

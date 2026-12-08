@@ -291,3 +291,7 @@ ul, ol { margin: 0; padding: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Database records and sign out button */
+.record-list { list-style: none; padding: 0; display: grid; gap: 1rem; margin: 1rem 0 2rem; }
+.nav-button { border: 0; background: none; cursor: pointer; font: inherit; }
