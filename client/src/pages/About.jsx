@@ -40,6 +40,9 @@ export default function About() {
             {profile.bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <p>
+              I recently deployed this portfolio to the cloud as a full stack application with automated testing and continuous deployment.
+            </p>
 
             <h3>Languages</h3>
             <ul className="language-list">
