@@ -1,17 +1,20 @@
 // Root component: shared layout (navigation + footer) and the route table.
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import NavBar from "./components/NavBar.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Home from "./pages/Home.jsx";
-import About from "./pages/About.jsx";
-import Projects from "./pages/Projects.jsx";
-import Education from "./pages/Education.jsx";
-import Services from "./pages/Services.jsx";
-import Contact from "./pages/Contact.jsx";
-import AuthForm from "./pages/AuthForm.jsx";
 import Crud from "./components/Crud.jsx";
-import NotFound from "./pages/NotFound.jsx";
+
+// Pages are downloaded only when visited (code splitting).
+const About = lazy(() => import("./pages/About.jsx"));
+const Projects = lazy(() => import("./pages/Projects.jsx"));
+const Education = lazy(() => import("./pages/Education.jsx"));
+const Services = lazy(() => import("./pages/Services.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const AuthForm = lazy(() => import("./pages/AuthForm.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 export default function App() {
   return (
@@ -20,6 +23,7 @@ export default function App() {
       <ScrollToTop />
       <NavBar />
       <main id="main-content">
+        <Suspense fallback={<p className="container">Loading...</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -32,6 +36,7 @@ export default function App() {
           <Route path="/messages" element={<Crud resource="contacts" heading="Contact messages" fields={["firstname", "lastname", "email", "contactNumber", "message"]} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
     </>

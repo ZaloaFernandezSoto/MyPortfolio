@@ -8,7 +8,10 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "seed": "node server/seed/seed.js",
-    "test:api": "node server/tests/api-test.js"
+    "test:api": "node server/tests/api-test.js",
+    "build": "npm ci --prefix client --include=dev && npm run build --prefix client",
+    "e2e": "cypress run",
+    "e2e:open": "cypress open"
   },
   "keywords": [
     "portfolio",
@@ -19,6 +22,7 @@
   ],
   "license": "ISC",
   "dependencies": {
+    "compression": "^1.8.1",
     "cookie-parser": "1.4.7",
     "cors": "2.8.6",
     "dotenv": "16.6.1",
@@ -29,6 +33,7 @@
     "mongoose": "8.24.12"
   },
   "devDependencies": {
+    "cypress": "^13.17.0",
     "nodemon": "3.1.14"
   }
 }

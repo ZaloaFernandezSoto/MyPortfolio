@@ -7,6 +7,10 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import helmet from "helmet";
+import compression from "compression";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import config from "../config/config.js";
 import contactRoutes from "./routes/contact.routes.js";
 import projectRoutes from "./routes/project.routes.js";
@@ -22,6 +26,18 @@ app.use(express.urlencoded({ extended: true })); // parses form bodies
 app.use(cookieParser()); // reads the "t" cookie that holds the JWT
 app.use(helmet()); // sets secure HTTP headers
 app.use(cors({ origin: config.clientOrigin, credentials: true })); // allows the React client
+
+app.use(compression()); // gzip responses
+
+// In production Express also serves the built React app (one service, one URL).
+const clientBuild = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../client/dist");
+const indexPage = path.join(clientBuild, "index.html");
+if (fs.existsSync(indexPage)) {
+  app.use("/assets", express.static(path.join(clientBuild, "assets"), { maxAge: "1y", immutable: true }));
+  app.use(express.static(clientBuild, { maxAge: "1h" }));
+  // Page addresses such as /projects are handled by React Router.
+  app.get(/^\/(?!api|auth|hello).*/, (req, res) => res.sendFile(indexPage));
+}
 
 // ----- Basic routes ---------------------------------------------------------
 app.get("/", (req, res) => {

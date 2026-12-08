@@ -29,6 +29,7 @@ export default function Crud({ resource, heading, fields }) {
   };
   const edit = (item) => {
     setEditingId(item._id);
+    document.getElementById(`${resource}-${fields[0]}`).scrollIntoView({ behavior: "smooth", block: "center" });
     setValues(Object.fromEntries(fields.map((f) => [f, f === "completion" ? item[f]?.slice(0, 10) : item[f] || ""])));
   };
 
