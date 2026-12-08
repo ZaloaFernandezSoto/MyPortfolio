@@ -33,7 +33,7 @@
     "mongoose": "8.24.12"
   },
   "devDependencies": {
-    "cypress": "^13.17.0",
+    "cypress": "^16.5.0",
     "nodemon": "3.1.14"
   }
 }
